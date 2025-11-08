@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelapa Muda Kakang Adi - Segar Alami, Siap Melayani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .font-brand {
+            font-family: 'Pacifico', cursive;
+        }
+        .active-tab {
+            border-bottom-width: 4px;
+            border-color: #6D8B74;
+            color: #3C2A21;
+        }
+        .inactive-tab {
+            color: #8D8D8D;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'krem': '#FDFBF5',
+                        'gelap': '#3C2A21',
+                        'hijau': '#6D8B74',
+                        'hijau-muda': '#EAF0E5',
+                        'putih': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'brand': ['Pacifico', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-krem text-gelap">
+
+    <!-- Chosen Palette: Earthy Coconut (Krem: #FDFBF5, Gelap: #3C2A21, Hijau: #6D8B74) -->
+    <!-- Application Structure Plan: Dirancang sebagai landing page satu halaman (SPA) dengan navigasi sticky di atas. Strukturnya: Hero (ajakan utama), Produk (menggunakan tab interaktif), Layanan (grid 2 kolom), dan Kontak (grid CTA). Struktur ini dipilih untuk alur eksplorasi yang jelas, memungkinkan pengguna menemukan produk (via tab) dan menghubungi (via grid CTA) secara intuitif dan cepat, yang lebih baik daripada teks linear. -->
+    <!-- Visualization & Content Choices: Info: Daftar Produk -> Goal: Membandingkan & Menginformasikan -> Method: Antarmuka Tab (HTML/JS) -> Interaction: Klik Tab -> Justification: Menghemat ruang, interaktif, fokus pada satu produk dalam satu waktu. Info: Layanan (Katering/Kerjasama) -> Goal: Membedakan Layanan -> Method: Grid 2 Kolom (HTML/Tailwind) -> Justification: Pemisahan visual yang jelas dan profesional. Info: Kontak -> Goal: Tindakan Langsung (Menghubungi) -> Method: Grid Kartu Tautan (HTML) -> Interaction: Klik Tautan -> Justification: Usabilitas tinggi, memudahkan konversi/kontak. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header / Navigasi -->
+    <header class="bg-putih/90 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-brand text-2xl text-hijau">Kakang Adi</a>
+            <div class="space-x-4 md:space-x-8">
+                <a href="#produk" class="text-gelap hover:text-hijau transition duration-300">Produk</a>
+                <a href="#layanan" class="text-gelap hover:text-hijau transition duration-300">Layanan</a>
+                <a href="#kontak" class="bg-hijau text-putih px-4 py-2 rounded-full text-sm font-semibold hover:bg-opacity-90 transition duration-300">Hubungi Kami</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative bg-hijau-muda flex items-center" style="min-height: calc(100vh - 70px);">
+            <div class="container mx-auto px-6 py-24 text-center">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-hijau/10 opacity-50" style="font-size: 30rem; z-index: 0; user-select: none;">🥥</div>
+                <div class="relative z-10">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gelap leading-tight">
+                        Segarnya Alami <span class="text-hijau">Kelapa Muda</span>
+                    </h1>
+                    <p class="mt-4 text-lg md:text-xl text-gelap opacity-80 max-w-2xl mx-auto">
+                        Pilihan terbaik untuk kesehatan dan acara Anda. Kami menyediakan kelapa segar berkualitas, siap memuaskan dahaga Anda.
+                    </p>
+                    <a href="#produk" class="mt-10 inline-block bg-hijau text-putih px-8 py-3 rounded-full text-lg font-semibold hover:bg-opacity-90 transition duration-300 shadow-lg">
+                        Lihat Produk Kami
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produk Section -->
+        <section id="produk" class="py-24 bg-putih">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gelap">Pilihan Produk Unggulan</h2>
+                <p class="text-center text-lg mt-4 max-w-xl mx-auto text-gelap opacity-80">
+                    Kami menyediakan berbagai jenis kelapa untuk memenuhi setiap kebutuhan Anda, dari kesegaran harian hingga khasiat kesehatan.
+                </p>
+
+                <!-- Tab Interaktif -->
+                <div class="mt-12 max-w-3xl mx-auto">
+                    <!-- Tab Buttons -->
+                    <div class="flex justify-center border-b border-gray-200 space-x-4 md:space-x-8">
+                        <button id="tab-btn-muda" class="tab-button py-4 px-2 md:px-6 text-lg font-semibold active-tab">
+                            🥥 Kelapa Muda
+                        </button>
+                        <button id="tab-btn-ijo" class="tab-button py-4 px-2 md:px-6 text-lg font-semibold inactive-tab">
+                            🌿 Kelapa Ijo
+                        </button>
+                        <button id="tab-btn-es" class="tab-button py-4 px-2 md:px-6 text-lg font-semibold inactive-tab">
+                            🧊 Es Kelapa
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="mt-8">
+                        <!-- Konten Kelapa Muda -->
+                        <div id="tab-content-muda" class="tab-content">
+                            <h3 class="text-2xl font-semibold text-hijau">Kelapa Muda (Kelapa Hijau Biasa)</h3>
+                            <ul class="mt-4 space-y-3 list-disc list-inside text-gelap text-base md:text-lg">
+                                <li><strong>Kesegaran Murni:</strong> Air kelapa muda yang bening dan manis alami, ideal untuk menghilangkan dahaga.</li>
+                                <li><strong>Daging Lembut:</strong> Daging kelapa yang tipis, lembut, dan mudah dikerok, menambah kenikmatan.</li>
+                                <li><strong>Penyegar Harian:</strong> Sempurna untuk dikonsumsi setiap hari, kapanpun Anda butuh kesegaran.</li>
+                            </ul>
+                        </div>
+                        <!-- Konten Kelapa Ijo -->
+                        <div id="tab-content-ijo" class="tab-content hidden">
+                            <h3 class="text-2xl font-semibold text-hijau">Kelapa Ijo (Kelapa Obat)</h3>
+                            <ul class="mt-4 space-y-3 list-disc list-inside text-gelap text-base md:text-lg">
+                                <li><strong>Khasiat Kesehatan:</strong> Dikenal kaya akan elektrolit dan dipercaya memiliki manfaat kesehatan yang lebih tinggi.</li>
+                                <li><strong>Penawar Panas:</strong> Pilihan tepat saat Anda membutuhkan pemulihan dan detoksifikasi alami untuk tubuh.</li>
+                                <li><strong>Rasa Khas:</strong> Menawarkan rasa yang sedikit berbeda, lebih tajam dan sangat menyegarkan.</li>
+                            </ul>
+                        </div>
+                        <!-- Konten Es Kelapa -->
+                        <div id="tab-content-es" class="tab-content hidden">
+                            <h3 class="text-2xl font-semibold text-hijau">Es Kelapa Segar</h3>
+                            <ul class="mt-4 space-y-3 list-disc list-inside text-gelap text-base md:text-lg">
+                                <li><strong>Kreasi Dingin:</strong> Paduan sempurna air kelapa segar, daging kelapa muda, dan tambahan es batu yang menyegarkan.</li>
+                                <li><strong>Varian Rasa:</strong> Tersedia dalam berbagai variasi (seperti Es Kelapa Gula Merah atau Es Kelapa Original) yang bisa disesuaikan dengan selera Anda.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layanan Section -->
+        <section id="layanan" class="py-24 bg-krem">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gelap">Layanan Khusus Skala Besar</h2>
+                <p class="text-center text-lg mt-4 max-w-xl mx-auto text-gelap opacity-80">
+                    Kami bukan hanya melayani perorangan. Kelapa Muda Kakang Adi siap menjadi mitra andal untuk kebutuhan skala besar Anda.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-10 mt-12 max-w-5xl mx-auto">
+                    <!-- Kartu Katering -->
+                    <div class="bg-putih p-8 rounded-xl shadow-lg border border-hijau-muda transform hover:scale-[1.02] transition duration-300">
+                        <span class="text-5xl">🎉</span>
+                        <h3 class="text-2xl font-bold mt-4 text-hijau">Layanan Katering Acara</h3>
+                        <p class="mt-3 text-gelap opacity-90">
+                            Kami siap melayani pesanan kelapa muda segar untuk memeriahkan berbagai jenis acara Anda, dengan penyajian higienis dan profesional.
+                        </p>
+                        <ul class="mt-4 space-y-2 list-disc list-inside text-gelap">
+                            <li>Pesta Pernikahan & Khitanan</li>
+                            <li>Acara Kantor, Rapat & Gathering</li>
+                            <li>Kegiatan Sosial, Olahraga & Bazaar</li>
+                        </ul>
+                    </div>
+                    <!-- Kartu Kerjasama -->
+                    <div class="bg-putih p-8 rounded-xl shadow-lg border border-hijau-muda transform hover:scale-[1.02] transition duration-300">
+                        <span class="text-5xl">🤝</span>
+                        <h3 class="text-2xl font-bold mt-4 text-hijau">Kerjasama Jangka Panjang</h3>
+                        <p class="mt-3 text-gelap opacity-90">
+                            Kami terbuka untuk menjalin kerjasama suplai produk kelapa secara rutin dan berkelanjutan dengan jaminan mutu dan harga kompetitif.
+                        </p>
+                        <ul class="mt-4 space-y-2 list-disc list-inside text-gelap">
+                            <li>Restoran, Kafe & Warung Makan</li>
+                            <li>Hotel & Penginapan</li>
+                            <li>Penyedia Jasa Katering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak Section -->
+        <section id="kontak" class="py-24 bg-hijau-muda">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gelap">Hubungi Kami Sekarang!</h2>
+                <p class="text-center text-lg mt-4 max-w-xl mx-auto text-gelap opacity-80">
+                    Jangan ragu menghubungi kami untuk pemesanan, konsultasi katering, atau penawaran kerjasama. Kami siap melayani Anda.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 mt-12 max-w-4xl mx-auto">
+                    
+                    <a href="https://wa.me/6283168318800" target="_blank" class="p-4 bg-putih rounded-lg shadow-md hover:shadow-xl hover:bg-hijau hover:text-putih transition duration-300 group">
+                        <div class="text-4xl">📱</div>
+                        <h4 class="mt-2 font-bold text-lg text-gelap group-hover:text-putih">WhatsApp</h4>
+                        <p class="text-sm text-gelap opacity-70 group-hover:text-putih">083168318800</p>
+                    </a>
+
+                    <a href="mailto:kelapamudakakangadi@gmail.com" target="_blank" class="p-4 bg-putih rounded-lg shadow-md hover:shadow-xl hover:bg-hijau hover:text-putih transition duration-300 group">
+                        <div class="text-4xl">📧</div>
+                        <h4 class="mt-2 font-bold text-lg text-gelap group-hover:text-putih">Email</h4>
+                        <p class="text-sm text-gelap opacity-70 group-hover:text-putih">Tanya Kerjasama</p>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/kelapa_muda_kakang_adi" target="_blank" class="p-4 bg-putih rounded-lg shadow-md hover:shadow-xl hover:bg-hijau hover:text-putih transition duration-300 group">
+                        <div class="text-4xl">📷</div>
+                        <h4 class="mt-2 font-bold text-lg text-gelap group-hover:text-putih">Instagram</h4>
+                        <p class="text-sm text-gelap opacity-70 group-hover:text-putih">@kelapa_...</p>
+                    </a>
+                    
+                    <a href="https://www.tiktok.com/@kelapamudakakangadi" target="_blank" class="p-4 bg-putih rounded-lg shadow-md hover:shadow-xl hover:bg-hijau hover:text-putih transition duration-300 group">
+                        <div class="text-4xl">🎵</div>
+                        <h4 class="mt-2 font-bold text-lg text-gelap group-hover:text-putih">Tiktok</h4>
+                        <p class="text-sm text-gelap opacity-70 group-hover:text-putih">Lihat Video Kami</p>
+                    </a>
+                    
+                    <a href="https://www.facebook.com/KelapaMudaKakangAdi" target="_blank" class="col-span-2 md:col-span-1 p-4 bg-putih rounded-lg shadow-md hover:shadow-xl hover:bg-hijau hover:text-putih transition duration-300 group">
+                        <div class="text-4xl">👍</div>
+                        <h4 class="mt-2 font-bold text-lg text-gelap group-hover:text-putih">Facebook</h4>
+                        <p class="text-sm text-gelap opacity-70 group-hover:text-putih">Info & Promo</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gelap text-krem/60 py-8 text-center">
+        <p>&copy; 2025 Kelapa Muda Kakang Adi. Segar, Sehat, Selalu Siap Melayani.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = [
+                {
+                    btn: document.getElementById('tab-btn-muda'),
+                    content: document.getElementById('tab-content-muda')
+                },
+                {
+                    btn: document.getElementById('tab-btn-ijo'),
+                    content: document.getElementById('tab-content-ijo')
+                },
+                {
+                    btn: document.getElementById('tab-btn-es'),
+                    content: document.getElementById('tab-content-es')
+                }
+            ];
+
+            tabs.forEach(tab => {
+                tab.btn.addEventListener('click', () => {
+                    tabs.forEach(item => {
+                        item.content.classList.add('hidden');
+                        item.btn.classList.remove('active-tab');
+                        item.btn.classList.add('inactive-tab');
+                    });
+                    
+                    tab.content.classList.remove('hidden');
+                    tab.btn.classList.add('active-tab');
+                    tab.btn.classList.remove('inactive-tab');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
